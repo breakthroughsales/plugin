@@ -11,6 +11,14 @@ cut by hand. (1.0.0–1.3.0 were published under those numbers by mistake on
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-11-27
+
+### Changed
+
+- `refresh-contact` documents the `cancelled` status and that, on clients which let a
+  tool ask the user directly, `refresh_contact` asks its confirmation questions itself
+  and returns only the final status.
+
 ## [0.24.3] - 2026-11-05
 
 ### Fixed

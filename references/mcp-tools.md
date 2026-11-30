@@ -272,3 +272,7 @@ past calls move; `needs_since` → pass `employer_since` as YYYY-MM-DD; `proposa
 `message` and, only after the user agrees, call with the `apply_token` it returned (single
 use, short-lived — never store or invent one); `no_change_needed` → the record is already
 right, say so.
+
+Where the client lets a tool ask the user directly, the tool asks these questions itself
+and one call returns the end of the interview: a final status, or `cancelled` when the
+user said no (nothing changed; do not retry unless they ask).
