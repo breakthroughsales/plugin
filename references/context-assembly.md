@@ -75,7 +75,7 @@ Do **not** use it when:
    `sign_up_url` link: they are signed in but have no Breakthrough account yet. If
    `license_id` is missing otherwise, stop and tell the user to authenticate; every
    subsequent call scopes on it. The default
-   `detail="basic"` reads only the access token, so this costs nothing.
+   `detail="basic"` answers from your sign-in alone, so this costs nothing.
 
    Pass **`detail="full"`** instead when the task turns on who the user *is* — writing
    in their voice, drawing on their own experience, answering "what's my background".

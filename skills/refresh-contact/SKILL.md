@@ -70,12 +70,6 @@ yourself.**
 | `no_change_needed` | nothing — the record is already right; say so | — |
 | `applied` | nothing — report what changed | — |
 | `expired` | the confirmation lapsed; start over | — |
-| `cancelled` | nothing — the user said no when the tool asked them; nothing changed | — |
-
-Some clients let the tool put these questions to the user itself. There you will not see
-the `needs_*` or `proposal` statuses at all: one call returns where the interview ended —
-`applied`, `no_change_needed`, `started`, or `cancelled`. Do not ask the same questions
-again.
 
 Keep the same `employer` and answers on every follow-up call. `apply_token` is single
 use and short lived: never store, reuse, or invent one.

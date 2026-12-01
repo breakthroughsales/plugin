@@ -213,7 +213,7 @@ rather than regenerating tokens.
 itself with our sign-in service, which we do not allow — it should be using the client id the
 plugin ships. Plugin 0.20.2 and later declare it, so updating fixes this. To connect without
 updating, or when adding the MCP server on its own, open the connector's settings and enter
-`breakthrough-mcp` as the **OAuth Client ID**; leave the client secret empty, there is none.
+`breakthrough-mcp` as the **OAuth Client ID** and leave the other fields empty.
 
 **Every tool returns `{"status": "skipped", "reason": "missing_or_invalid_license_context"}`.**
 The session is not authenticated against Breakthrough. Confirm with `whoami` — the
