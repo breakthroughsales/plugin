@@ -11,6 +11,13 @@ cut by hand. (1.0.0–1.3.0 were published under those numbers by mistake on
 
 ## [Unreleased]
 
+## [0.26.2] - 2026-12-01
+
+### Fixed
+
+- The tools and skills ask for the full request, with every name and detail it mentions,
+  as the Claude directory's rules require.
+
 ## [0.26.1] - 2026-12-01
 
 ### Fixed
@@ -235,7 +242,7 @@ cut by hand. (1.0.0–1.3.0 were published under those numbers by mistake on
   installs.
 - Description is now assistant-neutral ("your AI assistant, like Claude, Codex or Cursor"),
   since the same package installs on all three from one repository.
-- README install steps are the verified click paths, not paraphrases: Claude
+- README install steps are the verified click paths, not approximations: Claude
   (Customize → Plugins → Add → Add marketplace → Add from a repository → Sync), ChatGPT and
   Codex (desktop app → Plugins → Add → Add a marketplace) and Cursor (Plugins → + Add →
   From GitHub Repository).

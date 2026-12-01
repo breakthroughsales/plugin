@@ -39,7 +39,7 @@ after resolution. Skip this step entirely for questions that reference none of t
 user's data.
 
 **2. Playbook — when nothing was named.** If step 1 did not run, call
-`sales_playbook` directly with the user's message verbatim as `latest_user_message`
+`sales_playbook` directly with the full request as `latest_user_message`
 and the conversation so far as `conversation_history`. Do this for every such
 question: the native chat runs this retrieval on every turn, and the tool decides for
 itself when nothing applies (it returns `skipped`, which costs nothing). "What's our

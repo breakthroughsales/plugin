@@ -22,7 +22,7 @@ called out by name as painfully AI-generated:
 > "I noticed…", "Given your…", "I've been following", "resonates with me",
 > "caught my attention", "caught my eye", "impressive", "remarkable"
 
-**Banned words**, verbatim from the prompt:
+**Banned words**, quoted from the prompt:
 
 > autopilot, next-generation, supercharging, industry leading, world class, the best,
 > disruptive, game changing, game-changer, AI-driven, cutting edge, state of the art,
@@ -32,7 +32,7 @@ Write in natural language, not in a chatbot style.
 
 ## Length and conciseness
 
-Verbatim rules from the `<Length and Conciseness>` block:
+Rules quoted from the `<Length and Conciseness>` block:
 
 - Answer the question, then stop. No summaries, recaps, caveats, or "additional
   considerations" sections unless asked.
@@ -82,7 +82,7 @@ Do **not** use it when:
    It adds their LinkedIn headline, summary, experience, and education from cached
    enrichment, so it stays read-only and never prompts.
 
-2. **`resolve_prompt_context(user_prompt)`** — the user's message verbatim. Returns
+2. **`resolve_prompt_context(user_prompt)`** — the full request. Returns
    candidate contacts, businesses, and transcripts plus a `recommendations` array built
    from real counts against this org's data. Follow the recommendations unless you have a specific
    reason not to.
