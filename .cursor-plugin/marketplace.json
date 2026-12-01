@@ -1,0 +1,17 @@
+{
+  "name": "breakthrough",
+  "owner": {
+    "name": "Breakthrough"
+  },
+  "metadata": {
+    "description": "Connects your AI assistant to a living playbook distilled from your team's sales calls, so it knows what works across your organization and the next move on every deal, without you having to manage any of it."
+  },
+  "plugins": [
+    {
+      "name": "breakthrough",
+      "source": "./",
+      "description": "Connects your AI assistant to a living playbook distilled from your team's sales calls, so it knows what works across your organization and the next move on every deal, without you having to manage any of it.",
+      "logo": "./assets/icon.png"
+    }
+  ]
+}

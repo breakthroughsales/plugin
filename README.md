@@ -1,6 +1,6 @@
 # Breakthrough
 
-Connects your AI assistant (like Claude, Codex or Cursor) to a living playbook distilled
+Connects your AI assistant (like Claude, ChatGPT or Cursor) to a living playbook distilled
 from your sales calls, so it always has the right context and knows what works best across
 your organization, without you having to manage any of it yourself.
 
@@ -15,15 +15,11 @@ The plugin is distributed through the public GitHub marketplace repository
 marketplace is normally a per-account step, so each person does it once — a teammate having
 it does not put it on your account.
 
-The exceptions are a **ChatGPT workspace**, where an admin can import the marketplace once for
-everyone (see below), and a **Cursor team**, where an admin can make it available to the whole
-team.
+The exception is a **Cursor team**, where an admin can make it available to the whole team.
 
-Skills and tools install together wherever the host supports plugins — Claude, ChatGPT/Codex
-and Cursor. Claude works either way, desktop or web. ChatGPT has one catch: **chatgpt.com in
-a browser cannot add a marketplace**, so use the ChatGPT desktop app, which installs against
-your account and so shows up in the browser too. The Codex CLI can also install it, but that
-install is local to that machine and does not reach your account or the browser.
+Skills and tools install together wherever the host supports plugins — Claude and Cursor
+from this repository, ChatGPT from the ChatGPT plugin directory (see below). Claude works
+either way, desktop or web.
 
 ### Claude Desktop and claude.ai
 
@@ -49,49 +45,13 @@ claude plugin install breakthrough@breakthrough
 
 Or interactively: `/plugin marketplace add breakthroughsales/plugin`, then `/plugin`.
 
-### ChatGPT and Codex
+### ChatGPT
 
-**For a whole workspace, an admin does this once.** At **chatgpt.com/admin → Marketplaces →
-Add → Import marketplace**, enter
-`https://github.com/breakthroughsales/plugin` and leave **Path** and **Branch** empty. Every
-member then gets the plugin under the tab named after the workspace, with no setup of their
-own. The import re-syncs once a day; the gear on the row has **Sync now** for when you need
-a release immediately.
-
-**For one person,** use the **ChatGPT desktop app** — the Codex section of it, which is where
-plugins live now. The browser at chatgpt.com can only browse already-installed plugins; it
-has no marketplace option.
-
-1. **Plugins** in the left nav.
-2. **Add** (top right) → **Add a marketplace**.
-3. In **Source**, enter `https://github.com/breakthroughsales/plugin`, leave **Git ref** and
-   **Sparse paths** empty, then **Add marketplace**.
-4. Open the **Breakthrough** tab, click **Breakthrough**, then **Install plugin**. Adding the
-   marketplace only registers it; this step installs the plugin.
-5. Quit and reopen the ChatGPT desktop app so the change takes effect.
-
-Or from the Codex CLI, for that machine only — both commands are needed, the first just
-registers the marketplace and leaves the plugin uninstalled:
-
-```bash
-codex plugin marketplace add breakthroughsales/plugin
-codex plugin add breakthrough@breakthrough
-```
-
-`codex plugin list` confirms it installed. Interactively, `/plugins` opens the same browser
-with marketplace tabs to switch sources.
-
-This route writes to the local `CODEX_HOME` and nothing else. Only OpenAI's own remote
-marketplaces install against your ChatGPT account, so a plugin added this way works in that
-CLI and will not appear on chatgpt.com — use the desktop app if you want it there.
-
-Codex reads the same marketplace file this repository already publishes, so the skills and
-the MCP server install as one unit, the same as on Claude.
-
-**Browser only?** Add the MCP server as a connector instead and you get the tools without the
-skills: **Settings** → **Connectors** → **Advanced** → **Developer Mode**, then **Create**
-with `https://mcp.breakthroughsales.io/mcp` and **OAuth**. Requires a paid plan (Plus, Pro,
-Business, Enterprise or Edu).
+Install Breakthrough from the ChatGPT plugin directory:
+<https://chatgpt.com/plugins/plugin_asdk_app_6ac60755990481918de6a1f3b22dcf8e>. Click
+**Install plugin** and sign in to Breakthrough. The plugin includes the connector, so there is
+no separate connector step. Don't add this repository as a marketplace in ChatGPT or Codex:
+the directory version is the one OpenAI reviews and keeps up to date.
 
 ### Cursor
 
@@ -104,8 +64,7 @@ Business, Enterprise or Edu).
 6. Quit and reopen Cursor so the change takes effect.
 
 Cursor bundles rules, skills, subagents, commands, MCP servers and hooks into one
-installable package, so the skills and the MCP server arrive together as they do on Claude
-and Codex.
+installable package, so the skills and the MCP server arrive together as they do on Claude.
 
 ### First run
 
@@ -165,8 +124,8 @@ support@breakthroughsales.io.
 `breakthroughsales/plugin`; `breakthrough/plugin` does not exist.
 
 **A teammate has it and you don't see it.** Adding a marketplace is normally per account,
-not per company, so add it yourself with the steps above. The exceptions are a ChatGPT
-workspace or Cursor team whose admin has added it — there it arrives without you adding the
+not per company, so add it yourself with the steps above. The exception is a Cursor team
+whose admin has added it — there it arrives without you adding the
 marketplace yourself, and if it has not, ask the admin rather than adding your own copy, since
 two sources registering a plugin of the same name collide.
 
@@ -176,29 +135,6 @@ made on claude.ai until it restarts, so it can refuse an add that collides with 
 registration the server no longer has. Quit and reopen Claude Desktop, then look before you
 add — the plugin may already be there. Marketplaces are stored per account, not per device,
 so adding on either surface is enough for both.
-
-**ChatGPT or Codex shows an older version than the repository.** A ChatGPT workspace can
-import this marketplace itself, and that import **syncs once a day** — so the workspace
-trails every release by up to 24 hours. A workspace admin can force it:
-**chatgpt.com/admin → Marketplaces → the gear on the row → Sync now**.
-
-To tell which copy you have, open `~/.codex/plugins/cache/`. A plugin under
-`workspace-directory/` came from your workspace import — it carries a `remote_plugin_id`
-in `.codex-remote-plugin-install.json` and a generated `.codex-plugin/` directory that this
-repository does not ship. A plugin installed from the marketplace directly is a plain git
-clone under `~/.codex/.tmp/marketplaces/`, whose `.codex-marketplace-install.json` names the
-source repository and the exact revision. The two are independent: updating one does not
-update the other. Both can sit in the caches at once, but they do not both take effect —
-they register the same plugin name, so the second one added is the one that appears to do
-nothing. Keep one source, which is why a workspace member should ask their admin rather
-than adding a direct copy.
-
-**A ChatGPT workspace import stops syncing after the source repository is renamed.** It
-fails with `GITHUB_FETCH_FAILED` and the row shows "Needs attention". GitHub's rename
-redirect does not save you here: `git` and `raw.githubusercontent.com` follow it, but the
-REST API answers `301` and this importer does not follow that. Waiting will not fix it —
-the import has to be deleted and re-added against the current name. There is no field to
-edit the source in place.
 
 **"Source manifest was not found at any supported path" when importing.** Leave **Path**
 and **Branch, tag, or commit** empty. "Repository root" is the label an existing import

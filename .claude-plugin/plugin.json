@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "breakthrough",
   "displayName": "Breakthrough",
-  "version": "0.26.0",
+  "version": "0.26.1",
   "description": "Connects your AI assistant to a living playbook distilled from your team's sales calls, so it knows what works across your organization and the next move on every deal, without you having to manage any of it.",
   "author": {
     "name": "Breakthrough"
@@ -20,24 +20,5 @@
     "mcp",
     "sales-playbook",
     "meddpicc"
-  ],
-  "interface": {
-    "displayName": "Breakthrough",
-    "shortDescription": "Your sales playbook, wherever you work.",
-    "longDescription": "Connects your assistant to a living playbook distilled from your sales calls, so it drafts and answers with the context and the approach that actually works across your organization. Reads contacts, companies, call transcripts and your playbook from your own Breakthrough organization.",
-    "developerName": "Breakthrough",
-    "category": "Sales",
-    "capabilities": [
-      "Interactive",
-      "Write"
-    ],
-    "defaultPrompt": [
-      "Prep me for my next call using our playbook",
-      "Give me a review of how this deal is progressing and my blind spots",
-      "How do I handle the objection from my last call?"
-    ],
-    "websiteURL": "https://breakthroughsales.io",
-    "composerIcon": "./assets/icon.png",
-    "logo": "./assets/icon.png"
-  }
+  ]
 }
