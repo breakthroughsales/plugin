@@ -77,7 +77,7 @@ Do **not** use it when:
    subsequent call scopes on it. The default
    `detail="basic"` answers from your sign-in alone, so this costs nothing.
 
-   Pass **`detail="full"`** instead when the task turns on who the user *is* — writing
+   Use **`detail="full"`** instead when the task turns on who the user *is* — writing
    in their voice, drawing on their own experience, answering "what's my background".
    It adds their LinkedIn headline, summary, experience, and education from cached
    enrichment, so it stays read-only and never prompts.

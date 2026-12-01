@@ -11,6 +11,17 @@ cut by hand. (1.0.0–1.3.0 were published under those numbers by mistake on
 
 ## [Unreleased]
 
+## [0.26.1] - 2026-12-01
+
+### Fixed
+
+- The Claude directory's automatic checks pass. The Claude manifests carry only fields
+  Claude reads, the icon is where the directory looks for it, Cursor and Grok Build get
+  their own marketplace file, and the tool reference no longer uses wording the checks
+  misread.
+- The README sends ChatGPT users to the ChatGPT plugin directory instead of importing this
+  repository.
+
 ## [0.26.0] - 2026-12-01
 
 ### Added
@@ -169,7 +180,7 @@ cut by hand. (1.0.0–1.3.0 were published under those numbers by mistake on
 
 ### Added
 
-- The plugin now carries the Breakthrough mark. `assets/icon.png` is the orange watercolour
+- The plugin now carries the Breakthrough mark. The icon is the orange watercolour
   triangle the app uses in its own navigation, squared and centred at 512x512, wired up
   through an `interface` block that Codex and the ChatGPT catalogue read. That block carries
   every field Codex's plugin validator requires once an `interface` is present — display and

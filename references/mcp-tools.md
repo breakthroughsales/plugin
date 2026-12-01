@@ -44,7 +44,7 @@ prompts on the hot path. Branch on `profile_status`:
 
 ### `resolve_prompt_context(user_prompt)`
 
-The entry point for almost every task. Pass the user's message **verbatim** — do not
+The entry point for almost every task. Send the user's message **verbatim** — do not
 summarize, clean up, or extract keywords first. The tool does its own signal-token
 extraction, and pre-digesting the prompt destroys the signal it keys on.
 
@@ -85,7 +85,7 @@ When the company has a sales-methodology scorecard, the response carries a
 `sales_methodology` field: methodology, `as_of`, `met` / `partial` / `total`, and a hint.
 It is a pointer: the scorecard belongs to the company. `contact_profile` returns the
 person's `company` (`id`, `name`) with a yes/no `sales_methodology`; for a person's deal,
-pass `company.id` to `sales_methodology`.
+give `company.id` to `sales_methodology`.
 
 ### `sales_methodology(business_id=None, query=None, categories=None, detail="summary")`
 
@@ -94,7 +94,7 @@ rep is running the deal against the team's process, built from every recorded sa
 Each category shows its coverage, what is not yet covered, and the lead of its evidence
 (who, what was said, the risk), followed by the overall assessment. Internal and
 read-only; not the notes of any one call. How to coach from it:
-`${CLAUDE_PLUGIN_ROOT}/references/sales-coaching.md`.
+`references/sales-coaching.md`.
 
 - `business_id` — preferred, from `business_profile`. `query` (name, domain, LinkedIn
   company URL) when the id is unknown.
@@ -106,7 +106,7 @@ read-only; not the notes of any one call. How to coach from it:
 |---|---|
 | `ok` | `scorecard` text, plus `methodology`, `as_of`, `categories` (the names to expand by); `unknown_categories` if some requested categories did not match |
 | `no_scorecard` | None for this company. Do not estimate one |
-| `needs_clarification` | `query` matched several companies; ask which, or pass `business_id` |
+| `needs_clarification` | `query` matched several companies; ask which, or give `business_id` |
 | `skipped` | `no_match`: no company in this org matches |
 | `invalid_input` | No company given, or `detail` was not `summary` or `full`. It reads one company at a time and cannot list scorecards across deals |
 
@@ -277,7 +277,7 @@ resolves the contact and returns `needs_confirmation` so you can ask. The tool d
 read intent out of `query`.
 
 **When the user TELLS you where someone works** — "Mauricio works at Autopistas del
-Café", "she's at Odinsa now", "he's advising RudderStack" — pass that company as
+Café", "she's at Odinsa now", "he's advising RudderStack" — give that company as
 `employer`. A LinkedIn re-pull cannot help: the provider is what was wrong. `employer`
 is where the person IS. "Venkat left Splashtop" names where he is NOT and carries no
 employer at all (if they also say where he went, that destination is the `employer`); a
@@ -286,13 +286,13 @@ employer.
 
 Nothing is written until the user confirms. Each status names the one thing still
 missing; ask the user and call again with the answer, never filling it in yourself:
-`needs_contact_choice` → pass the chosen candidate's `id` as `contact_id`;
-`needs_business_choice` → pass the chosen `employer_business_id`, or the website as
+`needs_contact_choice` → give the chosen candidate's `id` as `contact_id`;
+`needs_business_choice` → give the chosen `employer_business_id`, or the website as
 `employer_website` if none is right; `needs_new_company_confirmed` → ask whether the
-company the tool found is right (or, if it found none, for the website), then pass the
-confirmed website as `employer_website`, keeping `employer` as the company's name; `needs_change_kind` → pass `employer_change_kind` as
+company the tool found is right (or, if it found none, for the website), then give the
+confirmed website as `employer_website`, keeping `employer` as the company's name; `needs_change_kind` → give `employer_change_kind` as
 `correction` (our record was wrong) or `job_change` (they moved), which decides whether
-past calls move; `needs_since` → pass `employer_since` as YYYY-MM-DD; `proposal` → show the
+past calls move; `needs_since` → give `employer_since` as YYYY-MM-DD; `proposal` → show the
 `message` and, only after the user agrees, call again passing back the confirmation code it
 returned as `apply_token` (single use, short-lived; never reuse or make one up); `no_change_needed` → the record is already
 right, say so.
