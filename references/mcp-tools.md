@@ -44,9 +44,9 @@ prompts on the hot path. Branch on `profile_status`:
 
 ### `resolve_prompt_context(user_prompt)`
 
-The entry point for almost every task. Send the user's message **verbatim** — do not
-summarize, clean up, or extract keywords first. The tool does its own signal-token
-extraction, and pre-digesting the prompt destroys the signal it keys on.
+The entry point for almost every task. Send the full request, with every name and detail
+it mentions. The tool does its own signal-token extraction, so it needs the request
+itself rather than keywords taken from it.
 
 Returns a context map:
 
@@ -186,8 +186,8 @@ Fetches one transcript by integer ID.
 ### `sales_playbook(latest_user_message, conversation_history=None, context_hint=None, call_transcript_ids=None, business_ids=None)`
 
 Returns the sections of this org's playbook relevant to the current message, rather than
-the whole playbook. `latest_user_message` is the user's current message, passed
-**verbatim** — summarizing loses the signal the selector keys on. `conversation_history`
+the whole playbook. `latest_user_message` is the current request in full, with every name, topic and detail
+it mentions — that is the signal the selector keys on. `conversation_history`
 is the prior context, if any; worth passing on later turns, since it is often what
 disambiguates a short follow-up like "make it shorter" or "what about for a partner?".
 

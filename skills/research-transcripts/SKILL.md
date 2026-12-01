@@ -21,7 +21,7 @@ Wraps `search_transcripts`, `contact_transcripts_list`, and
 ## Before searching: who is the request about?
 
 When the request names a person or a company ("what did Ben think of the demo",
-"pull up that call with Acme"), run `resolve_prompt_context(user_prompt=<verbatim>)`
+"pull up that call with Acme"), run `resolve_prompt_context(user_prompt=<the full request>)`
 **first**, before `search_transcripts`. It says which contacts and businesses exist with
 that name, how many calls each has, and whether the name is ambiguous. A first name
 alone often matches several people, each with their own demo — searching transcripts
