@@ -11,6 +11,25 @@ cut by hand. (1.0.0–1.3.0 were published under those numbers by mistake on
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-01
+
+### Added
+
+- `playbook-learnings` skill and the `playbook_changes` tool: ask what your playbook has
+  learned or how it changed ("what have we learned this week", "what changed in the last
+  few versions", "what have we learned about competitors this month"). Answers are grouped by
+  topic (objections, questions, competitors, buying triggers), ground every point in who
+  said what on which call, and keep your own team's pitch apart from what buyers said.
+
+## [0.25.1] - 2026-12-01
+
+### Fixed
+
+- The license ships as `LICENSE.md`, and two lines of the docs that the Claude
+  directory's automatic checks misread are reworded.
+- `refresh-contact` and `references/mcp-tools.md` drop the note about the tool asking the
+  user directly: that mode is off, and the server no longer describes it either.
+
 ## [0.25.0] - 2026-11-27
 
 ### Changed

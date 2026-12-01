@@ -22,8 +22,8 @@ show its `user_message` (ask their admin to add them back) and stop.
 
 ### `whoami(detail="basic" | "full")`
 
-**`detail="basic"`** (default) — `email`, `license_id`, `organization_id`. Reads the
-access token only, no database round-trip, so it is free to call at the start of any
+**`detail="basic"`** (default) — `email`, `license_id`, `organization_id`. Answers from
+your sign-in alone, no database round-trip, so it is free to call at the start of any
 task. A populated `license_id` is what every other tool scopes on; if it is missing,
 nothing else will work.
 
@@ -109,6 +109,30 @@ read-only; not the notes of any one call. How to coach from it:
 | `needs_clarification` | `query` matched several companies; ask which, or pass `business_id` |
 | `skipped` | `no_match`: no company in this org matches |
 | `invalid_input` | No company given, or `detail` was not `summary` or `full`. It reads one company at a time and cannot list scorecards across deals |
+
+### `playbook_changes(since=None, until=None, limit=None, page=1, playbook=None)`
+
+What the company playbook learned from its real calls, version by version. The playbook
+writes a new version of itself after every few new calls. Each version has `calls_from` / `calls_to` (the
+dates of the calls it learned from), `learned_from` (each call, who was on it, and the
+learnings extracted from it with their `evidence` quote and `speaker`, plus the
+extractor's `reasoning` and `why_it_matters`), `writer_notes` (which learnings the writer
+added or left out, and why) and `what_changed_in_playbook` (per section). How to report
+it: the `playbook-learnings` skill.
+
+- No arguments — the latest version of each playbook. `limit` — the last few versions of
+  each playbook, newest first. `playbook` — `"sales"` or `"partnership"` for one playbook;
+  an org with both gets both by default, each version marked with its `playbook`.
+- `since` / `until` — ISO dates for a period, by the dates of the calls a version learned
+  from (not the day it was written).
+- `page` — results over 60,000 characters come in pages of whole versions; follow
+  `next_page` until it is null before answering.
+
+| Status | Meaning |
+|---|---|
+| `ok` | `versions` (at most 10, newest first), plus `today`, `page`, `pages`, `next_page`. When more match, `more_versions` and a `message` on how to narrow the ask. A version may carry `calls_not_shown` (calls no longer available) |
+| `no_versions` | No automatic version in that range |
+| `invalid_input` | A bad date, `limit` or `page` |
 
 ### `contact_transcripts_list(contact_ids, limit=50)`
 
@@ -269,10 +293,6 @@ company the tool found is right (or, if it found none, for the website), then pa
 confirmed website as `employer_website`, keeping `employer` as the company's name; `needs_change_kind` → pass `employer_change_kind` as
 `correction` (our record was wrong) or `job_change` (they moved), which decides whether
 past calls move; `needs_since` → pass `employer_since` as YYYY-MM-DD; `proposal` → show the
-`message` and, only after the user agrees, call with the `apply_token` it returned (single
-use, short-lived — never store or invent one); `no_change_needed` → the record is already
+`message` and, only after the user agrees, call again passing back the confirmation code it
+returned as `apply_token` (single use, short-lived; never reuse or make one up); `no_change_needed` → the record is already
 right, say so.
-
-Where the client lets a tool ask the user directly, the tool asks these questions itself
-and one call returns the end of the interview: a final status, or `cancelled` when the
-user said no (nothing changed; do not retry unless they ask).
