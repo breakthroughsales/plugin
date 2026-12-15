@@ -11,6 +11,13 @@ cut by hand. (1.0.0–1.3.0 were published under those numbers by mistake on
 
 ## [Unreleased]
 
+## [0.26.3] - 2026-12-15
+
+### Fixed
+
+- The Cursor manifest lists the Breakthrough MCP server by its address only, as the Claude
+  directory's rules require for another tool's server list.
+
 ## [0.26.2] - 2026-12-01
 
 ### Fixed
