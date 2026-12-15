@@ -1,7 +1,7 @@
 {
   "name": "breakthrough",
   "description": "Connects your AI assistant to a living playbook distilled from your team's sales calls, so it knows what works across your organization and the next move on every deal, without you having to manage any of it.",
-  "logo": "./assets/icon.png",
+  "logo": "https://mcp.breakthroughsales.io/icon.png",
   "mcpServers": {
     "Breakthrough": {
       "url": "https://mcp.breakthroughsales.io/mcp"
