@@ -11,6 +11,13 @@ cut by hand. (1.0.0–1.3.0 were published under those numbers by mistake on
 
 ## [Unreleased]
 
+## [0.26.4] - 2026-12-15
+
+### Fixed
+
+- The plugin carries no image files, as the Claude directory requires. Cursor's logo is
+  loaded from the Breakthrough server instead.
+
 ## [0.26.3] - 2026-12-15
 
 ### Fixed
