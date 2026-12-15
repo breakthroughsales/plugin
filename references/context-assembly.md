@@ -82,7 +82,7 @@ Do **not** use it when:
    It adds their LinkedIn headline, summary, experience, and education from cached
    enrichment, so it stays read-only and never prompts.
 
-2. **`resolve_prompt_context(user_prompt)`** — the full request. Returns
+2. **`resolve_prompt_context(request)`** — the user's question or task. Returns
    candidate contacts, businesses, and transcripts plus a `recommendations` array built
    from real counts against this org's data. Follow the recommendations unless you have a specific
    reason not to.
@@ -102,7 +102,7 @@ Do **not** use it when:
    model the whole transcript here, and drafting from the notes instead is the gap. A
    long transcript arrives in parts; keep calling with `next_part` until it is null.
 
-5. **`sales_playbook(latest_user_message, conversation_history)`** — retrieve the
+5. **`sales_playbook(request, conversation_history)`** — retrieve the
    playbook sections relevant to this message.
 
 Steps 3 and 4 are conditional on what step 2 returns. A prompt with no entity signal
