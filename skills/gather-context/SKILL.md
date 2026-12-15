@@ -29,8 +29,8 @@ removed from their Breakthrough account: show its `user_message` and stop. Other
 not authenticated and every other tool will return `skipped`. Tell the user to
 authenticate rather than reporting an empty result.
 
-**2. Resolve.** Call `resolve_prompt_context` with the full request, with every name
-and detail it mentions; the tool does its own signal extraction, so it needs the request
+**2. Resolve.** Call `resolve_prompt_context` with the user's question or task, with every
+name and detail it mentions; the tool does its own signal extraction, so it needs the request
 itself rather than keywords taken from it.
 
 The response carries a `recommendations` array generated from real counts against this

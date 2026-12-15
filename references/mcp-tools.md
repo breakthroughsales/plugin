@@ -42,10 +42,10 @@ prompts on the hot path. Branch on `profile_status`:
 | `no_linkedin_url` | User hasn't connected LinkedIn. Identity valid. Do not retry |
 | `not_cached` | URL exists, enrichment hasn't run yet. Identity valid. Do not retry |
 
-### `resolve_prompt_context(user_prompt)`
+### `resolve_prompt_context(request)`
 
-The entry point for almost every task. Send the full request, with every name and detail
-it mentions. The tool does its own signal-token extraction, so it needs the request
+The entry point for almost every task. Send the user's question or task, with every
+person, company and call it names. The tool does its own signal-token extraction, so it needs the request
 itself rather than keywords taken from it.
 
 Returns a context map:
@@ -183,11 +183,12 @@ Fetches one transcript by integer ID.
 - `include_structured=True` — adds `transcript_sentences` with per-sentence timing and
   speaker structure. Only meaningful with `format="full"`.
 
-### `sales_playbook(latest_user_message, conversation_history=None, context_hint=None, call_transcript_ids=None, business_ids=None)`
+### `sales_playbook(request, conversation_history=None, context_hint=None, call_transcript_ids=None, business_ids=None)`
 
 Returns the sections of this org's playbook relevant to the current message, rather than
-the whole playbook. `latest_user_message` is the current request in full, with every name, topic and detail
-it mentions — that is the signal the selector keys on. `conversation_history`
+the whole playbook. `request` is the user's question or task, with every name and topic in it — that is the
+signal the selector keys on. Anything you add yourself (direct-sales or partner) goes in
+`context_hint`. `conversation_history`
 is the prior context, if any; worth passing on later turns, since it is often what
 disambiguates a short follow-up like "make it shorter" or "what about for a partner?".
 
