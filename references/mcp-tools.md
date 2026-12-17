@@ -258,7 +258,7 @@ domain): if the user meant the company, it is already in Breakthrough (use
 `business_profile`); if they meant a person at it, ask for that person's URL or email.
 
 An email-only import is held to the name the address carries: a vendor answer whose
-name contradicts `john.smith@…` is rejected rather than imported.
+name contradicts it is rejected rather than imported.
 
 Side effects: queues background enrichment against external data sources and waits for
 the new contact for up to ~90s. A slow return is normal. It returns once the contact
