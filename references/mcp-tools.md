@@ -85,7 +85,7 @@ When the company has a sales-methodology scorecard, the response carries a
 `sales_methodology` field: methodology, `as_of`, `met` / `partial` / `total`, and a hint.
 It is a pointer: the scorecard belongs to the company. `contact_profile` returns the
 person's `company` (`id`, `name`) with a yes/no `sales_methodology`; for a person's deal,
-give `company.id` to `sales_methodology`.
+give that company's `id` to `sales_methodology` as `business_id`.
 
 ### `sales_methodology(business_id=None, query=None, categories=None, detail="summary")`
 
