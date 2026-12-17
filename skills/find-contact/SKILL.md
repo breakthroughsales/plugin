@@ -10,7 +10,7 @@ description: >-
   is writing them an email or LinkedIn message, or notes on a call with them; what they
   said on a call is research-transcripts.
 when_to_use: >-
-  Use when the user says "who is this", "do we have Jane", "look up jane@acme.com",
+  Use when the user says "who is this", "do we have Jane", "look up this email address",
   "what's her title", "is he in the system", "which Jane do we know", "pull up her
   record", "where does Matt work". Also use for a factual question about someone the
   user sells to or works with (a contact, prospect or customer): Breakthrough holds the
@@ -28,8 +28,8 @@ Wraps the `contact_profile` MCP tool.
 ## Usage
 
 Pass the user's phrasing as `query`. The tool extracts embedded email addresses and
-LinkedIn URLs itself, so `"do we have anything on jane@acme.com"` works as well as
-`"jane@acme.com"` — no need to strip the sentence down first.
+LinkedIn URLs itself, so a whole sentence that contains an email address works as well as
+the bare address — no need to strip the sentence down first.
 
 `limit_candidates` defaults to 5. Raise it when a common name returns an ambiguous set.
 

@@ -5,7 +5,7 @@ description: >-
   and returns its stored profile. Answers "is this account already in the system" and
   pins down which company the user means before acting.
 when_to_use: >-
-  Use when the user says "pull up Acme", "do we have anything on acme.com", "look up
+  Use when the user says "pull up Acme", "do we have anything on this domain", "look up
   this company", "are we already working with them", "what do we have on that account".
   Do NOT use to find a person; that is find-contact. Do NOT use for what was said on
   calls with the account; that is research-transcripts. Do NOT use for questions
